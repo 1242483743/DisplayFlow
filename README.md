@@ -1,10 +1,19 @@
 # DisplayFlow
 
+<p align="center"><img src="docs/media/panel-light.png" width="285" alt="DisplayFlow 浅色快捷面板"> <img src="docs/media/panel-dark.png" width="285" alt="DisplayFlow 深色快捷面板"></p>
+
+从系统托盘调节每块屏幕的亮度，也能一键切换 Windows 深浅色。
+
+[下载安装版](https://github.com/1242483743/DisplayFlow/releases/download/v1.1.0/DisplayFlow-Setup-1.1.0.msi) · [下载便携版](https://github.com/1242483743/DisplayFlow/releases/download/v1.1.0/DisplayFlow.exe) · [所有下载](https://github.com/1242483743/DisplayFlow/releases/latest)
+
+浅色与深色快捷面板。截图使用演示数据，硬件调光取决于显示设备。 · [查看亮度预设界面](docs/media/settings-presets.png)
+
+
 DisplayFlow 是一款简体中文 Windows 托盘工具，用于调节显示器的硬件亮度、应用亮度预设和切换 Windows 主题。
 
 ## 开始使用
 
-双击 [DisplayFlow 安装包](dist/DisplayFlow-Setup-1.1.0.msi)。安装仅面向当前 Windows 用户，默认选中「登录 Windows 时启动 DisplayFlow」。安装完成后，可从开始菜单打开设置，或在 Windows「已安装的应用」中卸载。支持 Windows 10 1903 及更新版本和 Windows 11，使用系统提供的 .NET Framework 4.8 或更高版本。安装和日常运行无需管理员权限或网络。
+双击 [DisplayFlow 安装包](https://github.com/1242483743/DisplayFlow/releases/download/v1.1.0/DisplayFlow-Setup-1.1.0.msi)。安装仅面向当前 Windows 用户，默认选中「登录 Windows 时启动 DisplayFlow」。安装完成后，可从开始菜单打开设置，或在 Windows「已安装的应用」中卸载。支持 Windows 10 1903 及更新版本和 Windows 11，使用系统提供的 .NET Framework 4.8 或更高版本。安装和日常运行无需管理员权限或网络。
 
 如果托盘中正在运行旧版，先从它的托盘菜单退出，再从开始菜单打开已安装的版本。首次打开设置时会显示使用引导。Windows 如果折叠了太阳图标，单击任务栏的托盘箭头即可找到它，也可以把它拖到常驻区域。
 
@@ -73,11 +82,3 @@ DisplayFlow 是一款简体中文 Windows 托盘工具，用于调节显示器�
 ```
 
 [快捷面板](verification/layout-1.1.0/panel-live.png) · [显示器设置](verification/layout-1.1.0/settings-displays-live.png) · [亮度浮层样例](verification/layout-1.1.0/osd-mixed.png) · [验收记录](verification/README.md)
-
-## 发布与界面预览
-
-[前往 GitHub Releases 下载](https://github.com/1242483743/DisplayFlow/releases/latest) · [安装与实机限制](#开始使用)
-
-<p><img src="docs/media/panel-light.png" width="340" alt="DisplayFlow 浅色快捷面板"> <img src="docs/media/panel-dark.png" width="340" alt="DisplayFlow 深色快捷面板"></p>
-
-[查看亮度预设界面](docs/media/settings-presets.png)。界面示例使用模拟调光演示，硬件调光能力因设备而异。
