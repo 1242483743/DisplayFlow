@@ -76,7 +76,7 @@ DisplayFlow 是一款简体中文 Windows 托盘工具，用于调节显示器�
 
 ## 发布与界面预览
 
-[前往 GitHub Releases 下载](../../releases) · [安装与实机限制](#开始使用)
+[前往 GitHub Releases 下载](https://github.com/1242483743/DisplayFlow/releases/latest) · [安装与实机限制](#开始使用)
 
 <p><img src="docs/media/panel-light.png" width="340" alt="DisplayFlow 浅色快捷面板"> <img src="docs/media/panel-dark.png" width="340" alt="DisplayFlow 深色快捷面板"></p>
 
