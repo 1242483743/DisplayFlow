@@ -1,0 +1,120 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Wix xmlns="http://schemas.microsoft.com/wix/2006/wi">
+  <Product Id="{6B8CAF31-7687-43CE-8D99-62C9EEA5D10A}" Name="DisplayFlow" Language="2052" Codepage="936" Version="$(var.AppVersion)"
+           Manufacturer="DisplayFlow" UpgradeCode="{DDF26B75-7259-4C65-98B3-86011A5D9695}">
+    <Package InstallerVersion="500" Compressed="yes" InstallScope="perUser" Languages="2052" SummaryCodepage="936" />
+    <MajorUpgrade DowngradeErrorMessage="已安装较新的 DisplayFlow 版本。" />
+    <MediaTemplate EmbedCab="yes" CompressionLevel="high" />
+    <Property Id="ARPPRODUCTICON" Value="DisplayFlowIcon" />
+    <Property Id="ARPNOREPAIR" Value="1" />
+    <Property Id="ARPNOMODIFY" Value="1" />
+    <Property Id="INSTALLSTARTUP" Value="1" Secure="yes" />
+    <EnsureTable Id="ControlCondition" />
+    <PropertyRef Id="WIX_IS_NETFRAMEWORK_48_OR_LATER_INSTALLED" />
+    <Property Id="WINDOWSMAJOR">
+      <RegistrySearch Id="WindowsMajor" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion" Name="CurrentMajorVersionNumber" Type="raw" />
+    </Property>
+    <Property Id="WINDOWSBUILD">
+      <RegistrySearch Id="WindowsBuild" Root="HKLM" Key="SOFTWARE\Microsoft\Windows NT\CurrentVersion" Name="CurrentBuildNumber" Type="raw" />
+    </Property>
+    <Property Id="INSTALLFOLDER" Secure="yes">
+      <RegistrySearch Id="PreviousInstallFolder" Root="HKCU" Key="Software\DisplayFlow\Installation" Name="Location" Type="raw" />
+    </Property>
+    <SetProperty Id="ARPINSTALLLOCATION" Value="[INSTALLFOLDER]" After="CostFinalize" Sequence="execute">NOT REMOVE</SetProperty>
+    <Condition Message="DisplayFlow 需要 Windows 10 1903 或更新版本。">Installed OR (WINDOWSMAJOR = "#10" AND WINDOWSBUILD &gt;= 18362)</Condition>
+    <Condition Message="DisplayFlow 需要 .NET Framework 4.8 或更高版本。">Installed OR WIX_IS_NETFRAMEWORK_48_OR_LATER_INSTALLED</Condition>
+    <Icon Id="DisplayFlowIcon" SourceFile="$(var.AppIcon)" />
+
+    <Directory Id="TARGETDIR" Name="SourceDir">
+      <Directory Id="LocalAppDataFolder">
+        <Directory Id="UserPrograms" Name="Programs">
+          <Directory Id="INSTALLFOLDER" Name="DisplayFlow">
+            <Component Id="Payload" Guid="{3B59335F-6633-4DA3-B72A-1D3B60433D07}">
+              <File Id="DisplayFlowExe" Name="DisplayFlow.exe" Source="$(var.AppExe)" />
+              <RemoveFolder Id="RemoveApplicationFolder" On="uninstall" />
+              <RemoveFolder Id="RemoveUserProgramsIfEmpty" Directory="UserPrograms" On="uninstall" />
+              <RegistryValue Root="HKCU" Key="Software\DisplayFlow\Installation" Name="Location" Type="string" Value="[INSTALLFOLDER]" KeyPath="yes" />
+            </Component>
+            <Component Id="StartOnLogin" Guid="{A6377346-2B3D-4323-8C4E-0B4D53929A98}">
+              <Condition>INSTALLSTARTUP = 1</Condition>
+              <RegistryValue Root="HKCU" Key="Software\Microsoft\Windows\CurrentVersion\Run" Name="DisplayFlow"
+                             Type="string" Value="&quot;[INSTALLFOLDER]DisplayFlow.exe&quot; --startup" KeyPath="yes" />
+            </Component>
+          </Directory>
+        </Directory>
+      </Directory>
+      <Directory Id="ProgramMenuFolder">
+        <Directory Id="DisplayFlowMenu" Name="DisplayFlow">
+          <Component Id="StartMenu" Guid="{76FE194D-FE2F-49C9-B126-01ED1C09D556}">
+            <Shortcut Id="DisplayFlowShortcut" Name="DisplayFlow" Description="打开显示器亮度和主题设置"
+                      Target="[INSTALLFOLDER]DisplayFlow.exe" Arguments="--settings" WorkingDirectory="INSTALLFOLDER" Icon="DisplayFlowIcon" />
+            <RemoveFolder Id="RemoveStartMenuFolder" On="uninstall" />
+            <RegistryValue Root="HKCU" Key="Software\DisplayFlow\Installation" Name="StartMenu" Type="integer" Value="1" KeyPath="yes" />
+          </Component>
+        </Directory>
+      </Directory>
+    </Directory>
+    <Feature Id="DisplayFlowMain" Title="DisplayFlow" Level="1" Absent="disallow">
+      <ComponentRef Id="Payload" />
+      <ComponentRef Id="StartOnLogin" />
+      <ComponentRef Id="StartMenu" />
+    </Feature>
+
+    <UIRef Id="WixUI_Common" />
+    <UI>
+      <TextStyle Id="SetupFont" FaceName="Microsoft YaHei UI" Size="9" />
+      <TextStyle Id="SetupHeading" FaceName="Microsoft YaHei UI" Size="13" />
+      <Property Id="DefaultUIFont" Value="SetupFont" />
+      <TextStyle Id="WixUI_Font_Normal" FaceName="Microsoft YaHei UI" Size="9" />
+      <TextStyle Id="WixUI_Font_Bigger" FaceName="Microsoft YaHei UI" Size="12" />
+      <TextStyle Id="WixUI_Font_Title" FaceName="Microsoft YaHei UI" Size="10" />
+      <DialogRef Id="ErrorDlg" />
+      <DialogRef Id="FatalError" />
+      <DialogRef Id="FilesInUse" />
+      <DialogRef Id="MsiRMFilesInUse" />
+      <DialogRef Id="UserExit" />
+      <Dialog Id="SetupOptions" Width="360" Height="200" Title="DisplayFlow 安装程序">
+        <Control Id="Heading" Type="Text" X="20" Y="22" Width="315" Height="22" Text="{\SetupHeading}安装 DisplayFlow" />
+        <Control Id="Description" Type="Text" X="20" Y="55" Width="315" Height="28" Text="将为当前 Windows 用户安装应用，并在开始菜单中添加快捷方式。" />
+        <Control Id="AutoStart" Type="CheckBox" X="20" Y="101" Width="305" Height="19"
+                 Property="INSTALLSTARTUP" CheckBoxValue="1" Text="登录 Windows 时启动 DisplayFlow" />
+        <Control Id="Divider" Type="Line" X="0" Y="153" Width="360" Height="0" />
+        <Control Id="Install" Type="PushButton" X="206" Y="167" Width="60" Height="18" Default="yes" Text="安装">
+          <Publish Event="EndDialog" Value="Return">1</Publish>
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="278" Y="167" Width="60" Height="18" Cancel="yes" Text="取消">
+          <Publish Event="EndDialog" Value="Exit">1</Publish>
+        </Control>
+      </Dialog>
+      <Dialog Id="SetupProgress" Width="360" Height="200" Title="DisplayFlow 安装程序" Modeless="yes">
+        <Control Id="Heading" Type="Text" X="20" Y="22" Width="315" Height="22" Text="{\SetupHeading}正在处理 DisplayFlow" />
+        <Control Id="Progress" Type="ProgressBar" X="20" Y="89" Width="320" Height="10">
+          <Subscribe Event="SetProgress" Attribute="Progress" />
+        </Control>
+        <Control Id="Cancel" Type="PushButton" X="278" Y="167" Width="60" Height="18" Cancel="yes" Text="取消">
+          <Publish Event="EndDialog" Value="Exit">1</Publish>
+        </Control>
+      </Dialog>
+      <Dialog Id="SetupFinished" Width="360" Height="200" Title="DisplayFlow 安装程序">
+        <Control Id="Heading" Type="Text" X="20" Y="22" Width="315" Height="22" Text="{\SetupHeading}安装完成" />
+        <Control Id="Description" Type="Text" X="20" Y="55" Width="315" Height="40" Text="在开始菜单中搜索 DisplayFlow，即可打开亮度和主题设置。" />
+        <Control Id="Close" Type="PushButton" X="278" Y="167" Width="60" Height="18" Default="yes" Cancel="yes" Text="完成">
+          <Publish Event="EndDialog" Value="Return">1</Publish>
+        </Control>
+      </Dialog>
+      <InstallUISequence>
+        <Show Dialog="SetupOptions" Before="SetupProgress">NOT Installed AND UILevel = 5</Show>
+        <Show Dialog="SetupProgress" Before="ExecuteAction">UILevel &gt;= 4</Show>
+        <Show Dialog="SetupFinished" OnExit="success">NOT Installed AND UILevel = 5</Show>
+        <Show Dialog="FatalError" OnExit="error">UILevel &gt;= 4</Show>
+        <Show Dialog="UserExit" OnExit="cancel">UILevel &gt;= 4</Show>
+      </InstallUISequence>
+      <AdminUISequence>
+        <Show Dialog="SetupProgress" Before="ExecuteAction">UILevel &gt;= 4</Show>
+        <Show Dialog="SetupFinished" OnExit="success">UILevel = 5</Show>
+        <Show Dialog="FatalError" OnExit="error">UILevel &gt;= 4</Show>
+        <Show Dialog="UserExit" OnExit="cancel">UILevel &gt;= 4</Show>
+      </AdminUISequence>
+    </UI>
+  </Product>
+</Wix>
